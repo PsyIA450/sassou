@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidature — un date avec Sassou</title>
+<meta name="description" content="Tu veux un date avec Sassou ? Remplis ta candidature en 1 minute.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff4ec;--ink:#1d1320;--pink:#ff4f7b;--soft:#ffd6e0;--card:#fff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .wrap{width:100%;max-width:440px}
+  .card{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:28px 24px}
+  .step{display:none;animation:in .35s ease}
+  .step.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  h1{font-size:2.3rem;line-height:1.02;font-weight:800;margin-bottom:12px}
+  h1 span{color:var(--pink)}
+  h2{font-size:1.5rem;font-weight:800;margin-bottom:16px;line-height:1.15}
+  p.sub{opacity:.75;margin-bottom:22px;font-size:1.05rem}
+  .tag{display:inline-block;background:var(--soft);border:2px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:600;margin-bottom:16px}
+  button{font:inherit;cursor:pointer}
+  .main{width:100%;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px;font-size:1.1rem;font-weight:800;box-shadow:4px 4px 0 var(--ink);transition:transform .1s}
+  .main:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .main:disabled{opacity:.4;cursor:not-allowed}
+  .opts{display:grid;gap:10px;margin-bottom:18px}
+  .opt{text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:1rem;font-weight:600}
+  .opt.sel{background:var(--soft);box-shadow:3px 3px 0 var(--ink)}
+  input,textarea{width:100%;font:inherit;font-size:1rem;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:#fff;outline:none}
+  input:focus,textarea:focus{background:#fffafc}
+  textarea{resize:none;height:96px}
+  .bar{height:8px;background:var(--soft);border-radius:99px;margin-bottom:22px;overflow:hidden;border:2px solid var(--ink)}
+  .bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+  .ticket{border:2.5px dashed var(--ink);border-radius:14px;padding:16px;margin:14px 0 18px;background:#fffafc}
+  .ticket div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.95rem;border-bottom:1px solid #f0dde3}
+  .ticket div:last-child{border:none}
+  .ticket b{text-align:right}
+  .score{font-size:3rem;font-weight:800;color:var(--pink);line-height:1}
+  .verdict{font-weight:600;margin:6px 0 4px}
+  .small{font-size:.85rem;opacity:.65;text-align:center;margin-top:12px}
+  .run{position:relative}
+  #no{position:relative;transition:left .15s,top .15s}
+  .row{display:flex;gap:10px}
+  .row .opt{flex:1;text-align:center}
+  .heart{position:fixed;pointer-events:none;font-size:22px;animation:up 1.6s ease-out forwards}
+  @keyframes up{to{transform:translateY(-120px) scale(1.4);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+
+  <!-- 0 : intro -->
+  <section class="step on" data-s="0">
+    <span class="tag">💌 candidatures ouvertes</span>
+    <h1>Tu veux un date avec <span>Sassou</span>&nbsp;?</h1>
+    <p class="sub">5 questions, 1 minute. Les candidatures sérieuses seulement (ou drôles, ça marche aussi).</p>
+    <button class="main" onclick="go(1)">Je postule →</button>
+  </section>
+
+  <!-- 1 : identité -->
+  <section class="step" data-s="1">
+    <div class="bar"><i style="width:20%"></i></div>
+    <h2>D'abord, t'es qui&nbsp;?</h2>
+    <input id="name" placeholder="Ton prénom" maxlength="30" oninput="chk1()">
+    <input id="insta" placeholder="Ton @insta / snap" maxlength="40" oninput="chk1()">
+    <button class="main" id="b1" disabled onclick="go(2)">Suivant →</button>
+  </section>
+
+  <!-- 2 : date idéal -->
+  <section class="step" data-s="2">
+    <div class="bar"><i style="width:40%"></i></div>
+    <h2>Le date parfait, c'est…</h2>
+    <div class="opts" data-q="date">
+      <button class="opt">🍕 Pizza + balade sur la Prom'</button>
+      <button class="opt">🎬 Ciné puis débrief du film</button>
+      <button class="opt">🌅 Coucher de soleil au Château</button>
+      <button class="opt">🎳 Bowling, et le perdant paie</button>
+    </div>
+    <button class="main" disabled onclick="go(3)">Suivant →</button>
+  </section>
+
+  <!-- 3 : vibe -->
+  <section class="step" data-s="3">
+    <div class="bar"><i style="width:60%"></i></div>
+    <h2>Ta red flag assumée&nbsp;?</h2>
+    <div class="opts" data-q="flag">
+      <button class="opt">📱 Je réponds 3 jours après</button>
+      <button class="opt">🍍 Je mets de l'ananas sur la pizza</button>
+      <button class="opt">🎤 Je chante faux, mais fort</button>
+      <button class="opt">😇 Aucune, je suis parfait(e)</button>
+    </div>
+    <button class="main" disabled onclick="go(4)">Suivant →</button>
+  </section>
+
+  <!-- 4 : pourquoi toi -->
+  <section class="step" data-s="4">
+    <div class="bar"><i style="width:80%"></i></div>
+    <h2>Pourquoi toi et pas un(e) autre&nbsp;?</h2>
+    <textarea id="why" placeholder="Vends-toi en 2 phrases…" maxlength="200" oninput="chk4()"></textarea>
+    <button class="main" id="b4" disabled onclick="go(5)">Suivant →</button>
+  </section>
+
+  <!-- 5 : question piège -->
+  <section class="step" data-s="5">
+    <div class="bar"><i style="width:100%"></i></div>
+    <h2>Dernière question&nbsp;: tu promets d'être à l'heure&nbsp;?</h2>
+    <div class="row run" id="zone" style="height:64px">
+      <button class="opt" onclick="finish()">Oui 🤞</button>
+      <button class="opt" id="no" onmouseover="flee()" ontouchstart="flee(event)" onclick="flee()">Non</button>
+    </div>
+  </section>
+
+  <!-- 6 : résultat -->
+  <section class="step" data-s="6">
+    <span class="tag">✅ candidature reçue</span>
+    <div class="score" id="score"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="ticket" id="ticket"></div>
+    <button class="main" onclick="share()">📸 Envoyer à Sassou</button>
+    <p class="small" id="hint">Fais une capture d'écran et envoie-la à Sassou en DM.</p>
+  </section>
+
+</div></div>
+
+<script>
+const A={};
+function go(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+}
+function chk1(){document.getElementById('b1').disabled=!(v('name')&&v('insta'))}
+function chk4(){document.getElementById('b4').disabled=v('why').length<3}
+function v(id){return document.getElementById(id).value.trim()}
+
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');A[g.dataset.q]=b.textContent;
+    g.nextElementSibling.disabled=false;
+  });
+});
+
+function flee(e){
+  if(e)e.preventDefault();
+  const no=document.getElementById('no');
+  no.style.left=(Math.random()*160-80)+'px';
+  no.style.top=(Math.random()*50-25)+'px';
+  no.textContent=['Non','Sûr ?','Raté','Nope 😏'][Math.floor(Math.random()*4)];
+}
+
+function finish(){
+  const name=v('name');
+  // score « compatible » stable pour un même prénom
+  let h=0;for(const c of name.toLowerCase())h=(h*31+c.charCodeAt(0))%1000;
+  const s=72+h%28;
+  document.getElementById('score').textContent=s+'%';
+  document.getElementById('verdict').textContent=
+    s>94?'Compatibilité suspecte. Sassou va devoir réfléchir.':
+    s>85?'Très bon dossier. On en parle au jury.':
+    'Dossier solide, mais la concurrence est rude.';
+  const rows=[['Candidat(e)',name],['Contact',v('insta')],['Date idéal',A.date],['Red flag',A.flag],['Pourquoi',v('why')]];
+  document.getElementById('ticket').innerHTML=rows.map(([k,x])=>`<div><span>${k}</span><b>${esc(x)}</b></div>`).join('');
+  go(6);hearts();
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function hearts(){
+  for(let i=0;i<18;i++)setTimeout(()=>{
+    const h=document.createElement('div');h.className='heart';h.textContent=['💖','💘','💕'][i%3];
+    h.style.left=Math.random()*100+'vw';h.style.top=(60+Math.random()*35)+'vh';
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1700);
+  },i*70);
+}
+async function share(){
+  const t=`💌 Candidature pour Sassou\n${[...document.querySelectorAll('.ticket div')].map(d=>d.children[0].textContent+' : '+d.children[1].textContent).join('\n')}`;
+  try{
+    if(navigator.share){await navigator.share({text:t});return}
+    await navigator.clipboard.writeText(t);
+    document.getElementById('hint').textContent='Copié ! Colle-le en DM à Sassou.';
+  }catch(e){document.getElementById('hint').textContent="Fais une capture d'écran et envoie-la à Sassou en DM."}
+}
+</script>
+</body>
+</html>
